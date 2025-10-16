@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Celestial Redirect</title>
+  <script>
+    // Get product handle from URL
+    const params = new URLSearchParams(window.location.search);
+    const handle = params.get("product");
+
+    // Define links
+    const appLink = `celestialjewel://product/${handle}`;
+    const webLink = `https://celestialjewel.co.in/products/${handle}`;
+
+    // Try to open app first
+    window.location = appLink;
+
+    // After 2 seconds, fallback to website
+    setTimeout(() => {
+      window.location = webLink;
+    }, 2000);
+  </script>
+</head>
+<body>
+  <p>Opening Celestial Jewel...</p>
+</body>
+</html>
